@@ -1,0 +1,17 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Kirish</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Kirish</button>
+        </form>
+        <p class="auth-switch">
+            Akkauntingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

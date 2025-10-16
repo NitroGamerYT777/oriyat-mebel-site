@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Oriyat Mebel{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/s-home.css' %}">
+    {% block style %}{% endblock %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" style="font-weight: 100;">ORIYAT <h6 style="border: 0pt; margin: 0pt;">mebel</h6></div>
+                <nav>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Bosh sahifa</a></li>
+                        <li><a href="{% url 'home' %}#products">Mahsulotlar</a></li>
+                        <li><a href="{% url 'home' %}#contact">Aloqa</a></li>
+                        {% if user.is_authenticated %}
+                            {% if user.is_staff %}
+                                <li><a href="{% url 'admin_panel' %}">Admin Panel</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'logout' %}">Chiqish</a></li>
+                        {% else %}
+                            <li><a href="{% url 'login' %}">Kirish</a></li>
+                            <li><a href="{% url 'register' %}">Ro'yxatdan o'tish</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ORIYAT <h6>mebel</h6></h3>
+                    <p>Shinam, sifatli va zamonaviy mebellar</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Sahifalar</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'home' %}">Bosh sahifa</a></li>
+                        <li><a href="{% url 'home' %}#products">Mahsulotlar</a></li>
+                        <li><a href="{% url 'home' %}#contact">Aloqa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Ijtimoiy tarmoqlardagi sahifalarimiz</h3>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/people/Shavkat-Hamroyev/pfbid03JEYZ6k8Z4JsjvqJhninJG4gD2v9q8JwfpgL2uPLYv4kpDaQwrzBEX3MHEYom4jrl/"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://t.me/mX3ACxweqX1iYTcy4"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Oriyat Mebel. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'main/j-home.js' %}"></script>
+    {% block script %}{% endblock %}
+</body>
+</html>
