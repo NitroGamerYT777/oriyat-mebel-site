@@ -1,0 +1,96 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}Oriyat Mebel - Bosh sahifa{% endblock %}
+
+{% block style %}
+    <style>
+        .masonry-grid {
+        column-count: 4;
+        column-gap: 16px;
+        padding: 20px;
+        }
+
+        @media (max-width: 1000px) {
+        .masonry-grid {
+            column-count: 3;
+        }
+        }
+
+        @media (max-width: 700px) {
+        .masonry-grid {
+            column-count: 2;
+        }
+        }
+
+        @media (max-width: 480px) {
+        .masonry-grid {
+            column-count: 1;
+        }
+        }
+
+        .product-card {
+        background: #fff;
+        display: inline-block;
+        margin-bottom: 16px;
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        overflow: hidden;
+        break-inside: avoid;
+        }
+
+        .product-image {
+        width: 100%;
+        height: auto;
+        display: block;
+        }
+
+        .product-title {
+        font-size: 16px;
+        font-weight: 600;
+        text-align: center;
+        padding: 10px;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <section class="hero" id="home" style="background-image: url('https://i.pinimg.com/736x/cf/62/20/cf6220f76e6834a69f67c0e2389e0f83.jpg');">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Zamonaviy va shinam mebellar</h1>
+                <a href="#products" class="btn">Mahsulotlarni ko'rish</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="masonry-grid">
+            <h2 class="section-title">Mahsulotlarimiz</h2>
+            {% for product in products %}
+            <div class="product-card">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                {% endif %}
+                <h2 class="product-title">{{ product.name }}</h2>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Biz bilan bog'laning</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Aloqa ma'lumotlari</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Manzil: Termiz, va qayerdir</p>
+                    <p><i class="fas fa-phone"></i> Telefon: +998 99 421 43 03</p>
+                    <p><i class="fas fa-envelope"></i> Email: shamroyev577@gmail.com</p>
+                    <p><i class="fas fa-clock"></i> Ish vaqti: Dushanba-Shanba, 9:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
